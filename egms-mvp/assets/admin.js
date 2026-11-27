@@ -1,0 +1,10 @@
+(function($){
+  'use strict';
+  let dragged=null;
+  function setCounts(){document.querySelectorAll('.egms-kanban-column').forEach(function(col){const b=col.querySelector('header b');if(b)b.textContent=col.querySelectorAll('.egms-kanban-card').length;});}
+  document.addEventListener('dragstart',function(e){const card=e.target.closest('.egms-kanban-card');if(!card)return;dragged=card;card.classList.add('is-dragging');e.dataTransfer.effectAllowed='move';});
+  document.addEventListener('dragend',function(){if(dragged)dragged.classList.remove('is-dragging');document.querySelectorAll('.egms-kanban-dropzone').forEach(z=>z.classList.remove('is-over'));dragged=null;});
+  document.addEventListener('dragover',function(e){const zone=e.target.closest('.egms-kanban-dropzone');if(!zone||!dragged)return;e.preventDefault();zone.classList.add('is-over');});
+  document.addEventListener('dragleave',function(e){const zone=e.target.closest('.egms-kanban-dropzone');if(zone)zone.classList.remove('is-over');});
+  document.addEventListener('drop',function(e){const zone=e.target.closest('.egms-kanban-dropzone');if(!zone||!dragged)return;e.preventDefault();zone.classList.remove('is-over');const col=zone.closest('.egms-kanban-column');const status=col.dataset.status;const original=dragged.parentElement;zone.appendChild(dragged);setCounts();dragged.classList.add('is-saving');$.post(EGMS_BOARD.ajaxurl,{action:'egms_move_case',nonce:EGMS_BOARD.nonce,case_id:dragged.dataset.caseId,status:status}).done(function(res){if(!res.success){original.appendChild(dragged);alert((res.data&&res.data.message)||'Gagal memperbarui status.');}else{const box=document.getElementById('egms-board-message');if(box){box.style.display='block';box.querySelector('p').textContent=res.data.message;setTimeout(()=>box.style.display='none',2200);}}setCounts();}).fail(function(){original.appendChild(dragged);setCounts();alert('Koneksi gagal. Status tidak berubah.');}).always(function(){if(dragged)dragged.classList.remove('is-saving');});});
+})(jQuery);

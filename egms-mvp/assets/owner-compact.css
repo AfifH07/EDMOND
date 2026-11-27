@@ -1,0 +1,212 @@
+/* EGMS Owner UI v4 — compact submenus; owner scoped only, no data changes. */
+.egmsm-owner-subpage .egmsm-topbar{min-height:57px;padding:7px 11px}
+.egmsm-owner-subpage .egmsm-topbar .egmsm-brand>span{width:36px;height:36px;flex-basis:36px;font-size:16px;border-radius:10px}
+.egmsm-owner-subpage .egmsm-topbar .egmsm-brand>b{font-size:17px}
+.egmsm-owner-subpage .egmsm-topbar .egmsm-brand-subtitle{font-size:9px;margin-top:3px}
+.egmsm-owner-subpage .egmsm-topbar button{min-height:35px;padding:6px 9px}
+.egmsm-owner-subpage .egmsm-module-context{padding:9px 12px 4px;gap:8px;min-height:53px}
+.egmsm-owner-subpage .egmsm-module-back{flex-basis:31px;width:31px;height:31px;border-radius:9px}
+.egmsm-owner-subpage .egmsm-module-back .egmsm-svg-icon{width:17px;height:17px}
+.egmsm-owner-subpage .egmsm-module-context>.egmsm-owner-menu-icon{flex-basis:34px;width:34px;height:34px;border-radius:10px}
+.egmsm-owner-subpage .egmsm-module-context>.egmsm-owner-menu-icon svg{width:18px;height:18px}
+.egmsm-owner-subpage .egmsm-module-title{gap:0}
+.egmsm-owner-subpage .egmsm-module-title strong{font-size:17px;line-height:1.22}
+.egmsm-owner-subpage .egmsm-module-title small{display:none}
+.egmsm-owner-subpage .egmsm-module-title>span{font-size:10px;line-height:1.25;display:block;max-width:31ch;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.egmsm-owner-subpage>.egmsm-main{padding-top:5px}
+
+/* Replaces long horizontal role tabs with an optional one-line submenu.
+   Non-JS fallback keeps original tabs visible. */
+.egmsm-owner-subpage .egmsm-compact-related{margin:0 0 9px;border:1px solid #344966;border-radius:12px;background:#17253e;color:#d4e6ff;overflow:hidden}
+.egmsm-owner-subpage .egmsm-compact-related>summary{list-style:none;padding:8px 11px;min-height:34px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-size:11px;font-weight:850}
+.egmsm-owner-subpage .egmsm-compact-related>summary::-webkit-details-marker{display:none}
+.egmsm-owner-subpage .egmsm-compact-related>summary:before{content:'☰';margin-right:6px;color:#64a7ff}
+.egmsm-owner-subpage .egmsm-compact-related>summary>span{margin-left:auto;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8ebfff;font-weight:750}
+.egmsm-owner-subpage .egmsm-compact-related>summary:after{content:'⌄';font-size:14px;color:#9cc5f4}
+.egmsm-owner-subpage .egmsm-compact-related[open]>summary:after{content:'⌃'}
+.egmsm-owner-subpage .egmsm-compact-related .egmsm-role-nav{margin:0;padding:8px 10px 11px;border-top:1px solid #ffffff17}
+
+/* Hero titles repeat the owner module title. Keep only operational CTA.
+   Empty heroes have no action/content; other forms, filters, notes unchanged. */
+.egmsm-owner-subpage .egmsm-ops-dashboard .egmsm-ops-hero,
+.egmsm-owner-subpage .egmsm-resource-dashboard .egmsm-resource-hero{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0 0 6px!important;padding:0!important;display:flex;min-height:0;overflow:visible}
+.egmsm-owner-subpage .egmsm-ops-dashboard .egmsm-ops-hero-copy,
+.egmsm-owner-subpage .egmsm-resource-dashboard .egmsm-resource-hero>div:first-child{display:none!important}
+.egmsm-owner-subpage .egmsm-ops-dashboard .egmsm-ops-hero-actions{flex:0 1 auto;width:100%;align-items:center;justify-content:flex-start}
+.egmsm-owner-subpage .egmsm-ops-dashboard .egmsm-ops-hero-actions .egmsm-primary,
+.egmsm-owner-subpage .egmsm-resource-dashboard .egmsm-resource-hero>.egmsm-primary{min-height:38px!important;padding:8px 12px!important;font-size:12px!important;background:#1e65d8!important;color:#fff!important;border:1px solid #4a9df6!important;border-radius:10px!important;width:100%;max-width:none;box-shadow:none}
+.egmsm-owner-subpage .egmsm-ops-dashboard .egmsm-ops-shortcuts{display:none}
+.egmsm-owner-subpage .egmsm-cashier-main .egmsm-cashier-hero,
+.egmsm-owner-subpage .egmsm-returns-main .egmsm-returns-hero,
+.egmsm-owner-subpage .egmsm-owner-report .egmsm-owner-hero{display:none!important}
+.egmsm-owner-subpage .egmsm-stock-hero:not(.egmsm-resource-hero){padding:11px 13px!important;margin-bottom:7px!important}
+.egmsm-owner-subpage .egmsm-stock-hero:not(.egmsm-resource-hero) span,
+.egmsm-owner-subpage .egmsm-stock-hero:not(.egmsm-resource-hero) p{display:none}
+.egmsm-owner-subpage .egmsm-stock-hero:not(.egmsm-resource-hero) h1{font-size:17px!important;margin:0!important}
+
+/* Compact KPIs like Owner landing: 2x2 visible, extra figures on demand. */
+.egmsm-owner-subpage :is(.egmsm-ops-kpis,.egmsm-cashier-kpis,.egmsm-returns-kpis,.egmsm-resource-kpis,.egmsm-owner-summary,.egmsm-stock-summary){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:0 0 8px!important}
+.egmsm-owner-subpage :is(.egmsm-ops-kpis,.egmsm-cashier-kpis,.egmsm-returns-kpis,.egmsm-resource-kpis,.egmsm-owner-summary,.egmsm-stock-summary)>:is(article,div){min-height:67px!important;padding:9px!important;border-radius:12px!important;box-shadow:0 3px 11px #0002;gap:5px!important}
+.egmsm-owner-subpage :is(.egmsm-ops-kpis,.egmsm-cashier-kpis,.egmsm-returns-kpis)>article>span.egmsm-kpi-icon,
+.egmsm-owner-subpage :is(.egmsm-cashier-kpis,.egmsm-returns-kpis)>article>span:first-child{width:24px;height:24px;flex:0 0 24px;font-size:12px;border-radius:7px}
+.egmsm-owner-subpage :is(.egmsm-ops-kpis,.egmsm-cashier-kpis,.egmsm-returns-kpis,.egmsm-resource-kpis,.egmsm-owner-summary,.egmsm-stock-summary) :is(small,em){font-size:10px;line-height:1.25!important;margin:0!important}
+.egmsm-owner-subpage :is(.egmsm-ops-kpis,.egmsm-cashier-kpis,.egmsm-returns-kpis,.egmsm-resource-kpis,.egmsm-owner-summary,.egmsm-stock-summary) :is(strong,b){font-size:clamp(14px,4vw,19px)!important;line-height:1.14!important;margin:4px 0 0!important;overflow-wrap:anywhere}
+.egmsm-owner-subpage .egmsm-compact-more-kpis{margin:0 0 10px;border:1px solid #385274;background:#172743;color:#dceaff;border-radius:12px;overflow:hidden}
+.egmsm-owner-subpage .egmsm-compact-more-kpis>summary{list-style:none;padding:10px 12px;min-height:36px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.egmsm-owner-subpage .egmsm-compact-more-kpis>summary:after{content:'⌄';font-size:15px}
+.egmsm-owner-subpage .egmsm-compact-more-kpis[open]>summary:after{content:'⌃'}
+.egmsm-owner-subpage .egmsm-compact-more-kpis>summary::-webkit-details-marker{display:none}
+.egmsm-owner-subpage .egmsm-compact-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 7px 9px}
+.egmsm-owner-subpage .egmsm-compact-extra-grid>article,
+.egmsm-owner-subpage .egmsm-compact-extra-grid>div{min-width:0;min-height:63px!important;padding:9px!important;border:1px solid #dee6f2;border-radius:11px;background:#fff;color:#14223a}
+.egmsm-owner-subpage .egmsm-compact-extra-grid small{display:block;font-size:10px;color:#667892;font-weight:700}
+.egmsm-owner-subpage .egmsm-compact-extra-grid strong{display:block;margin-top:4px;color:#152741;font-size:clamp(14px,4vw,18px);overflow-wrap:anywhere}
+.egmsm-owner-subpage .egmsm-compact-extra-grid span,.egmsm-owner-subpage .egmsm-compact-extra-grid em{font-size:10px}
+.egmsm-owner-subpage .egmsm-stock-money{overflow-wrap:anywhere}
+
+/* Search, filters and action controls remain usable; avoid multiple tall stacks. */
+.egmsm-owner-subpage .egmsm-compact-advanced-filters{margin:6px 0;border:1px solid #dbe4f1;border-radius:10px;background:#f4f8ff}
+.egmsm-owner-subpage .egmsm-compact-advanced-filters>summary{cursor:pointer;padding:9px 11px;color:#2055a8;font-size:11px;font-weight:850}
+.egmsm-owner-subpage .egmsm-compact-advanced-filters .egmsm-ops-filter-grid{padding:1px 9px 8px}
+.egmsm-owner-subpage .egmsm-ops-tools{padding:10px!important}
+.egmsm-owner-subpage .egmsm-ops-tabs{margin-bottom:5px}
+.egmsm-owner-subpage .egmsm-ops-list-head{margin:8px 0 7px}
+.egmsm-owner-subpage .egmsm-ops-list-head p,
+.egmsm-owner-subpage .egmsm-resource-list-head p{display:none}
+.egmsm-owner-subpage :is(.egmsm-tabs,.egmsm-warranty-sync-tabs){margin-bottom:7px!important}
+.egmsm-owner-subpage .egmsm-search-card{padding:9px!important;margin-bottom:8px!important}
+.egmsm-owner-subpage :is(.egmsm-stock-actions,.egmsm-resource-actions){margin-bottom:8px!important}
+.egmsm-owner-subpage .egmsm-warranty-sync-note{font-size:10px;line-height:1.4;margin:4px 2px 8px}
+
+/* Reports: 4 core KPIs, compact date/export controls, deep tables behind disclosure. */
+.egmsm-owner-subpage .egmsm-owner-report .egms-report-filter{margin-bottom:8px;padding:10px!important}
+.egmsm-owner-subpage .egmsm-owner-report .egms-report-filter form{gap:7px}
+.egmsm-owner-subpage .egmsm-owner-report .egms-report-filter select{margin-top:3px}
+.egmsm-owner-subpage .egmsm-owner-report .egms-report-jump{top:57px;margin:0 0 8px;padding:5px;gap:5px}
+.egmsm-owner-subpage .egmsm-owner-report .egms-report-jump a{padding:6px 8px;font-size:10px}
+.egmsm-owner-subpage .egmsm-compact-report-group{margin:0 0 9px;border:1px solid #384d6d;border-radius:13px;background:#172943;overflow:hidden}
+.egmsm-owner-subpage .egmsm-compact-report-group>summary{list-style:none;cursor:pointer;padding:12px 13px;color:#e8f3ff;font-weight:850;font-size:12px;min-height:42px;display:flex;align-items:center;justify-content:space-between}
+.egmsm-owner-subpage .egmsm-compact-report-group>summary:after{content:'＋';font-size:17px;color:#81bbff}
+.egmsm-owner-subpage .egmsm-compact-report-group[open]>summary:after{content:'－'}
+.egmsm-owner-subpage .egmsm-compact-report-group>summary::-webkit-details-marker{display:none}
+.egmsm-owner-subpage .egmsm-compact-report-group> :not(summary){margin:0 8px 9px!important}
+.egmsm-owner-subpage .egmsm-compact-report-group .egms-report-grid{gap:9px}
+.egmsm-owner-subpage .egmsm-compact-report-group .egms-report-card{min-width:0}
+.egmsm-owner-subpage .egmsm-owner-report [id^=egms-report-]{scroll-margin-top:120px}
+
+@media(max-width:380px){
+ .egmsm-owner-subpage .egmsm-module-title>span{max-width:23ch}
+ .egmsm-owner-subpage .egmsm-module-context{padding:7px 9px 3px}
+ .egmsm-owner-subpage>.egmsm-main{padding:4px 9px 100px}
+ .egmsm-owner-subpage :is(.egmsm-ops-kpis,.egmsm-cashier-kpis,.egmsm-returns-kpis,.egmsm-resource-kpis,.egmsm-owner-summary,.egmsm-stock-summary)>:is(article,div){padding:8px!important}
+}
+@media print {
+ .egmsm-owner-subpage .egmsm-compact-related>summary,.egmsm-owner-subpage .egmsm-compact-more-kpis>summary,.egmsm-owner-subpage .egmsm-compact-report-group>summary{display:none!important}
+ .egmsm-owner-subpage .egmsm-compact-report-group{background:#fff;border:0;overflow:visible}
+ .egmsm-owner-subpage .egmsm-compact-report-group> :not(summary){margin:0!important}
+ .egmsm-owner-subpage .egmsm-compact-extra-grid{padding:0 0 7px}
+ .egmsm-owner-subpage .egmsm-compact-related{display:none!important}
+}
+/* Disclosure navigation must not expand document width on narrow Android. */
+.egmsm-owner-subpage .egmsm-compact-related .egmsm-role-nav{flex-wrap:wrap;white-space:normal;overflow:visible;width:100%;max-width:100%;box-sizing:border-box}
+.egmsm-owner-subpage .egmsm-compact-related .egmsm-role-nav a{white-space:normal;text-align:center}
+.egmsm-owner-subpage .egmsm-ops-dashboard .egmsm-ops-hero,
+.egmsm-owner-subpage .egmsm-resource-dashboard .egmsm-resource-hero{overflow:hidden!important}
+
+/* Three-record default preview, with all remaining records expandable. */
+.egmsm-owner-subpage .egmsm-compact-hidden-row{display:none!important}
+.egmsm-owner-subpage .egmsm-compact-showmore{display:block;width:100%;margin:4px 0 12px;padding:12px;border:1px solid #4d80c8;border-radius:11px;background:#183462;color:#edf5ff;font-size:12px;font-weight:850;cursor:pointer;text-align:center}
+.egmsm-owner-subpage .egmsm-compact-showmore:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+@media print {.egmsm-owner-subpage .egmsm-compact-hidden-row{display:block!important}.egmsm-owner-subpage .egmsm-compact-showmore{display:none!important}}
+
+/* EGMS v5.2: reconcile payment cohorts and flag unverified costs without long scroll. */
+.egms-v52-warning{border:1px solid #fbbf24;background:#fffbeb;color:#92400e;border-radius:11px;padding:9px 11px;margin:7px 0;font-size:12px;line-height:1.45}
+.egmsm-owner-home .egms-v52-warning{max-width:100%}
+.egmsm-owner-finance-grid .egms-v5-finance-link strong{overflow-wrap:anywhere}
+
+.egmsm-v52-filter-info{margin:8px 0;border:1px solid #394f76;border-radius:10px;background:#15233f;color:#c7dbff;font-size:12px;padding:8px 11px}
+.egmsm-v52-filter-info summary{cursor:pointer;font-weight:750}
+.egmsm-v52-filter-info p{margin:8px 0 0;line-height:1.5}
+
+/* Owner v5.3: report + dashboard items are actual touch-friendly drilldowns. */
+.egmsm-owner-report .egms-report-drill-list{display:grid;gap:9px;min-width:0;margin-top:12px}
+.egmsm-owner-report .egms-report-drill-item{display:flex;flex-direction:column;gap:7px;min-width:0;min-height:78px;padding:12px 13px;border:1px solid #d6e2f3;border-radius:13px;background:linear-gradient(135deg,#fff,#f7faff);color:#182942;text-decoration:none;overflow:hidden}
+.egmsm-owner-report .egms-report-drill-item:focus-visible,.egmsm-owner-report .egms-report-workshop-link:focus-visible,.egmsm-owner-row-link:focus-visible{outline:3px solid #72aeff;outline-offset:2px}
+.egmsm-owner-report .egms-report-drill-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.egmsm-owner-report .egms-report-drill-top>strong{font-size:15px;color:#152641;overflow-wrap:anywhere;min-width:0}
+.egmsm-owner-report .egms-report-drill-top>b{font-size:11px;white-space:nowrap;color:#1e5ac0;flex-shrink:0}
+.egmsm-owner-report .egms-report-drill-item>small{font-size:12px;color:#5e6d83;overflow-wrap:anywhere}
+.egmsm-owner-report .egms-report-drill-meta{display:flex;flex-wrap:wrap;gap:9px 15px;border-top:1px solid #e0e8f3;padding-top:8px;color:#68768a;font-size:12px}
+.egmsm-owner-report .egms-report-drill-meta b{color:#182943;overflow-wrap:anywhere}
+.egmsm-owner-report .egms-report-drill-item.is-overdue{border-left:4px solid #ef7d55}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link{display:block;padding:10px 0;color:inherit;text-decoration:none;border-radius:10px;min-width:0}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link>div>span:nth-child(2){min-width:0;flex:1 1 120px}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link em{font-size:12px;overflow-wrap:anywhere}
+.egmsm-owner-report .egms-report-drill-arrow{font-size:22px;color:#1c5ebd}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link:hover,.egmsm-owner-report .egms-report-drill-item:hover{background:#ecf4ff}
+.egmsm-owner-home .egmsm-owner-ranking article>.egmsm-owner-row-link,.egmsm-owner-home .egmsm-owner-tech article>.egmsm-owner-row-link{display:block;color:inherit;text-decoration:none;min-width:0}
+.egmsm-owner-home .egmsm-owner-ranking article>.egmsm-owner-row-link:focus-visible,.egmsm-owner-home .egmsm-owner-tech article>.egmsm-owner-row-link:focus-visible{outline:3px solid #75b3ff;outline-offset:2px}
+.egmsm-owner-home .egmsm-owner-tech article>.egmsm-owner-row-link{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:440px){.egmsm-owner-report .egms-report-drill-top{flex-wrap:wrap}.egmsm-owner-report .egms-report-drill-top>b{margin-left:auto}.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link>div>em{margin-left:auto;max-width:100%}}
+
+/* Restore existing ranking layout when wrapped in a full-card link. */
+.egmsm-owner-home .egmsm-owner-ranking article>a.egmsm-owner-row-link>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.egmsm-owner-home .egmsm-owner-ranking article>a.egmsm-owner-row-link>div>b{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#eff6ff;color:#1d4ed8}
+.egmsm-owner-home .egmsm-owner-ranking article>a.egmsm-owner-row-link>i{display:block;height:7px;margin:8px 0 5px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.egmsm-owner-home .egmsm-owner-ranking article>a.egmsm-owner-row-link>i>u{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2563eb,#0ea5e9)}
+.egmsm-owner-home .egmsm-owner-ranking article>a.egmsm-owner-row-link>small{display:block;font-size:11px;color:#64748b}
+.egmsm-owner-home .egmsm-owner-tech article>a.egmsm-owner-row-link{width:100%;min-height:38px}
+@media(max-width:700px){.egmsm-owner-home .egmsm-owner-ranking article>a.egmsm-owner-row-link>div{grid-template-columns:auto minmax(0,1fr)}.egmsm-owner-home .egmsm-owner-ranking article>a.egmsm-owner-row-link em{grid-column:2}}
+
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link{border-bottom:1px solid #dce5f1}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link>div>b{color:#1e5ac0}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link span strong,.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link span small{display:block}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link>i{height:7px;background:#e5e7eb;border-radius:999px;display:block;margin-top:7px;overflow:hidden}
+.egmsm-owner-report .egms-report-ranking-links .egms-report-workshop-link>i u{display:block;height:100%;background:#2563eb;border-radius:999px}
+.egms-owner-executive .egms-owner-ranking a,.egms-owner-executive .egms-owner-tech-cards a,.egms-owner-executive .egms-owner-service-list a{color:#1d4ed8;text-decoration:underline;text-underline-offset:3px}
+
+/* EGMS v5.4: compact, phone-first purchase receipt & settlement dates editor. */
+.egmsm-purchase-detail-page .egmsm-purchase-date-editor{margin-top:18px;padding:0;border:1px solid rgba(112,143,187,.26);border-radius:18px;overflow:hidden;background:#f4f8fd;color:#192b45}
+.egmsm-purchase-date-editor>summary{display:block;padding:16px;font-weight:750;cursor:pointer;color:#194b92;list-style:none;min-height:48px}
+.egmsm-purchase-date-editor>summary::-webkit-details-marker{display:none}
+.egmsm-purchase-date-editor[open]>summary{border-bottom:1px solid #dce5ef}
+.egmsm-purchase-date-editor form{padding:14px 15px 18px}
+.egmsm-purchase-date-editor label{min-width:0;overflow-wrap:anywhere}
+.egmsm-purchase-date-editor input[type=date]{box-sizing:border-box;width:100%;max-width:100%;min-width:0;font-size:16px}
+.egmsm-purchase-date-editor input:disabled{opacity:.65;cursor:not-allowed}
+.egmsm-purchase-date-editor small{display:block;line-height:1.4;font-weight:400;margin-top:5px}
+@media(max-width:400px){.egmsm-purchase-date-editor .egmsm-form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}}
+
+/* v5.9.5: small floating Menu shortcut, 14px above fixed bottom navigation.
+   The bottom navigation always remains visible and usable. */
+.egms-v595-mini-menu{position:fixed!important;right:max(13px,env(safe-area-inset-right,0px))!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;left:auto!important;top:auto!important;z-index:42!important;display:flex!important;align-items:center;justify-content:center;width:46px!important;height:46px!important;min-width:46px;min-height:46px;padding:0!important;border:1px solid #6982b1!important;border-radius:50%!important;background:#14213b!important;color:#fff!important;box-shadow:0 5px 17px #02081788!important;text-decoration:none!important;cursor:pointer;touch-action:manipulation}
+.egms-v595-mini-menu svg{display:block;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.egms-v595-mini-menu:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
+.egms-v595-hidden-legacy-menu{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media print{.egms-v595-mini-menu{display:none!important}}
+
+
+/* EGMS v5.9.6 — owner report mobile usability. No financial calculations altered. */
+.egmsm-owner-report .egms-v596-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;margin:10px 0 14px;border:1px solid #3d5680;border-radius:16px;background:#152742;min-width:0}
+.egmsm-owner-report .egms-v596-tabs button{min-width:0;min-height:46px;padding:9px 5px;border:0;border-radius:12px;background:transparent;color:#c8daf5;font-family:inherit;font-weight:700;font-size:12px;line-height:1.25;cursor:pointer;overflow-wrap:break-word;touch-action:manipulation}
+.egmsm-owner-report .egms-v596-tabs button.is-current{background:#2464d6;color:#fff;box-shadow:0 2px 10px #0003}
+.egmsm-owner-report .egms-v596-tabs button:focus-visible{outline:3px solid #89c5ff;outline-offset:1px}
+.egmsm-owner-report .egms-v596-panel{min-width:0;scroll-margin-top:85px}
+.egmsm-owner-report .egms-v596-panel[hidden]{display:none!important}
+.egmsm-owner-report .egms-v596-hint{margin:0 2px 12px;color:#d4e2fa;font-size:13px;line-height:1.55}
+.egmsm-owner-report .egms-report-filter{padding:14px!important}
+.egmsm-owner-report .egms-report-filter label{font-weight:700}
+.egmsm-owner-report .egms-report-filter .egms-report-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.egmsm-owner-report .egms-report-filter .egms-report-actions>*{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center;padding:8px!important;font-size:12px!important;line-height:1.3}
+.egmsm-owner-report .egmsm-owner-hero{padding:15px 17px!important}
+.egmsm-owner-report .egmsm-owner-hero h1{font-size:23px!important;margin:4px 0!important}
+.egmsm-owner-report .egmsm-owner-hero p{font-size:12px!important;line-height:1.4;margin:0!important}
+.egmsm-owner-report .egms-report-summary>div{min-width:0;padding:12px!important}
+.egmsm-owner-report .egms-report-summary strong{overflow-wrap:anywhere}
+@media print{
+  .egmsm-owner-report .egms-v596-tabs{display:none!important}
+  .egmsm-owner-report .egms-v596-panel{display:block!important;break-inside:auto}
+  .egmsm-owner-report .egms-v596-panel[hidden]{display:block!important}
+  .egmsm-owner-report .egmsm-compact-report-group{break-inside:auto}
+}

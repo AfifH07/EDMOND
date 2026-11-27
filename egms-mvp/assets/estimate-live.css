@@ -1,0 +1,30 @@
+/* EGMS v5.7.1: compact on-site approval notifications */
+.egms-approval-alert{margin:10px auto 6px;max-width:1120px;padding:0 12px;color:#12233e}
+.egms-approval-alert[hidden]{display:none!important}
+.egms-approval-alert details{border:1px solid #9dbff3;border-radius:14px;background:#eaf3ff;overflow:hidden}
+.egms-approval-alert summary{padding:11px 14px;cursor:pointer;min-height:44px;font-size:14px;color:#15478e}
+.egms-approval-alert summary span{font-weight:400}
+.egms-approval-alert-list{display:grid;gap:6px;padding:8px 12px 12px;max-height:290px;overflow:auto}
+.egms-approval-alert-list a{display:block;border-radius:10px;background:#fff;padding:10px 12px;text-decoration:none;color:#17304b;overflow-wrap:anywhere}
+.egms-approval-alert-list a b,.egms-approval-alert-list a small{display:block}
+.egms-approval-alert-list a small{margin-top:3px;color:#576b83}
+.egms-estimate-live-toast{margin:8px 12px 4px;border-radius:12px;border:1px solid #4ade80;background:#e6fff1;color:#14532d;padding:10px 12px;font-size:14px;font-weight:600}
+.egms-estimate-live-toast[hidden]{display:none!important}
+.egms-case-approval-indicator{display:flex;gap:7px 12px;flex-wrap:wrap;align-items:center;margin:14px 0 4px;padding:12px;border:1px solid rgba(125,168,235,.4);border-radius:12px;background:#eff6ff;color:#172d50;font-size:14px}
+.egms-case-approval-indicator strong{color:#185abc}
+.egms-case-approval-indicator[data-egms-case-approval-status="disetujui"] strong{color:#147d3c}
+.egms-case-approval-indicator[data-egms-case-approval-status="ditolak"] strong{color:#b42318}
+.egms-case-approval-indicator a{color:#174fa7;font-weight:700}
+
+/* EGMS 5.7.2: perjelas status server, riwayat dan bahaya membuat ulang tautan. */
+.egms-estimate-approval [hidden]{display:none!important}
+.egms-estimate-refresh-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.egms-estimate-refresh-row small{font-size:12px;line-height:1.45;color:#3b5f80;overflow-wrap:anywhere}
+.egms-estimate-approval details.egms-estimate-history,.egms-estimate-approval details.egms-estimate-new-request{margin:12px 0;border:1px solid #dbe4ee;border-radius:12px;padding:11px 12px;background:#f8fafc;color:#142d4a}
+.egms-estimate-approval details summary{cursor:pointer;font-weight:700;line-height:1.45}
+.egms-estimate-history ul{padding:0;list-style:none;display:grid;gap:8px}
+.egms-estimate-history li{display:flex;flex-direction:column;border-bottom:1px solid #e2e8f0;padding-bottom:7px}
+.egms-estimate-history li small{font-size:12px;color:#64748b}
+.egms-estimate-caution{background:#fff7ed;border:1px solid #fed7aa;border-radius:11px;padding:11px;font-size:13px;line-height:1.5;color:#9a3412}
+.egms-estimate-reissue-check{display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.egms-estimate-reissue-check input{margin-top:5px}
