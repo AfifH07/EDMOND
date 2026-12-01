@@ -1,0 +1,34 @@
+PASS normalisasi lokal
+PASS normalisasi internasional
+PASS tolak nomor ganda
+PASS tolak teks tambahan
+PASS jadwal 2026-12-01 06:59
+PASS jadwal 2026-12-01 07:00
+PASS jadwal 2026-12-01 15:59
+PASS jadwal 2026-12-01 16:00
+PASS jadwal 2026-12-06 11:00
+PASS default OFF
+PASS CASE canonical
+PASS tolak lebih dari satu PKB
+PASS tolak kode sebagian
+PASS PKB cocok
+PASS PKB salah dan tidak ada tidak dibedakan
+PASS minta kode PKB
+PASS izin PKB mati
+PASS cek PKB tidak panggil OpenAI
+PASS eskalasi manual
+PASS AI hanya jawaban FAQ yang diizinkan
+PASS output AI tidak valid ditolak
+PASS konfigurasi test lengkap
+PASS production terkunci
+PASS challenge verifikasi utuh
+PASS challenge bukan JSON
+PASS verify token salah
+PASS HMAC salah ditolak
+PASS webhook valid masuk antrean
+PASS dedup message ID (mock DB)
+PASS nomor bukan penguji diabaikan
+PASS Phone Number ID salah diabaikan
+PASS pesan basi diabaikan
+PASS OFF tidak antre
+TOTAL 33 PASS (PHP mock, bukan WP/MySQL/API nyata)
